@@ -58,7 +58,8 @@ button{font:inherit;color:inherit}
   .hrow .hsec{margin:0}
   .r2 .hsec{order:0}.r2 .board{order:1}
   .hero,.board{border-radius:8px}
-  .hsec h1{font-size:56px}
+  .hsec h1{font-size:46px;text-wrap:balance}
+  .r1 .hsec h1{max-width:none}
   .hsec h2{font-size:44px}
   .lead p{font-size:18px}
   .who{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;border-top:0}
@@ -129,6 +130,13 @@ button{font:inherit;color:inherit}
 .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:48px}
 .foot a{color:var(--muted)}
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxzzk5i8xz");
+</script>
 </head>
 <body>
 <main id="app" aria-live="polite"></main>
@@ -220,7 +228,7 @@ function catalog(cat){
     ${cat?`<div class="filter"><span class="pill tag" style="background:${col(cat)};border-color:transparent">${esc(cat)}</span><button type="button" data-reset>показать все</button></div>`:""}
     ${list.length?`<div class="grid">${part.map(card).join("")}</div>`:`<p class="empty">здесь пока пусто</p>`}
     ${list.length>shown?`<div class="more"><button class="pill light" type="button" data-more>показать ещё</button></div>`:""}
-    <p class="foot">${DATA.length} брендов · <a href="https://www.threads.net/@vwwvvv" target="_blank" rel="noopener">threads</a></p>
+    <p class="foot">${DATA.length} брендов${SUPPORT?` · <a href="${SUPPORT}" target="_blank" rel="noopener">поддержать nami</a>`:""}</p>
   </div>`;
   document.title="nami — бренды, которые создали женщины";
 }
@@ -337,6 +345,16 @@ document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){
 app.addEventListener("click",e=>{
   if(e.target.closest("[data-more]")){shown+=30;render();return}
   if(e.target.closest("[data-reset]")){location.hash="#/all";return}
+});
+// Clarity: отметки на кнопках, которые ведут в форму
+app.addEventListener("click",e=>{
+  const a=e.target.closest('a[href="'+FORM+'"]');
+  if(!a||typeof window.clarity!=="function")return;
+  const label=a.textContent.trim();
+  const page=location.hash||"#/";
+  window.clarity("set","form_page",page);
+  window.clarity("event","form_click");
+  window.clarity("event","форма: "+label);
 });
 load();
 })();
